@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secret Flow</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    text-align: center;
+}
+
+/* pages */
+.page {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: url(https://i.pinimg.com/736x/dd/0f/9f/dd0f9ff2b2b3904a39e4da1e77a1a6e8.jpg)center/cover no-repeat;
+}
+
+.active {
+    display: flex;
+}
+
+/* first page */
+#welcomeText {
+    font-size: 50px;
+    font-weight: bold;
+    font-style: Serif;
+    
+}
+
+/* input */
+input {
+    padding: 10px;
+    margin: 10px;
+}
+
+/* button */
+button {
+    padding: 10px 20px;
+    cursor: pointer;
+    background-color:pink;
+    
+}
+
+/* images */
+img {
+    width: 150px;
+    height:200px;
+    margin: 5px;
+    border-color:pink;
+    border-color:pink;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <div id="welcomeText">WELCOME</div>
+    <button onclick="nextPage(2)">Start</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h2>Password</h2>
+    <input type="password" id="passInput" placeholder="Enter password">
+    <button onclick="checkPass()">Submit</button>
+    <p id="wrongMsg" style="color:red;"></p>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <h3>Survey Questions</h3>
+
+    <p>1. Month of Anniversary?</p>
+    <input>
+
+    <p>2. Favorite color?</p>
+    <input>
+
+    <p>3. Favorite food?</p>
+    <input>
+
+    <p>4. Age?</p>
+    <input>
+
+    <p>5. Do you love me?</p>
+    <input>
+
+    <button onclick="nextPage(4)">Submit</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+    <h2>Do you love me?</h2>
+    <button onclick="yesLove()">YES</button>
+    <button onclick="noLove()">NO</button>
+</div>
+
+<!-- PAGE 5 (WEH LOOP) -->
+<div class="page" id="page5">
+    <h2>WEH 😏</h2>
+    <button onclick="weYes()">YES</button>
+    <button onclick="weNo()">NO</button>
+</div>
+
+<!-- PAGE 6 FINAL -->
+<div class="page" id="page6">
+    <h2>❤️ Happy 25th Monthsary ❤️</h2>
+
+    <div class="image" id="page6">
+        <img src="https://img.sanishtech.com/u/cfd34bbba7c4160de3fba01f2407ec94.jpg" alt="pic1" width="853" height="1280" loading="lazy" style="max-width:100%;height:auto;">
+       <img src="https://img.sanishtech.com/u/0e5585554b45d21cf57f963ba8b926f1.jpg" alt="pic2" loading="lazy" style="max-width:100%;height:auto;">
+        <img src="https://img.sanishtech.com/u/00ac9aff8d31e631a1f0a13e88b19a2b.jpg" alt="pic3" width="853" height="1280" loading="lazy" style="max-width:100%;height:auto;">
+        <img src="https://img.sanishtech.com/u/6b9de49f70ac5aadbbc0674d0c6cb57b.jpg" alt="pic4" width="853" height="1280" loading="lazy" style="max-width:100%;height:auto;">
+        <img src="https://img.sanishtech.com/u/17afd83edc877734de381fcfa2a7d2ee.jpg" alt="pic5" width="853" height="1280" loading="lazy" style="max-width:100%;height:auto;">
+    </div>
+
+    <p style="width:60%; margin-top:20px;">
+        Happy 25th monthsary, baby. Thank you for your love, trust, and everything you do for me.<br> 
+	I’m so happy that I chose you to be my girlfriend,my love, and my special one.<br>
+	I’m sorry for the things I’ve done that made you upset, and I sincerely apologize for all my mistakes.<br>
+	If you’re reading this in front of your baby, show your beautiful smile and she will give you a sweet kiss.<br>
+	I love you so much, baby muwahhh ❤️❤️
+    </p>
+</div>
+
+<script>
+
+function showPage(num){
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + num).classList.add('active');
+}
+
+function nextPage(num){
+    showPage(num);
+}
+
+/* password check */
+function checkPass(){
+    let pass = document.getElementById("passInput").value;
+    let msg = document.getElementById("wrongMsg");
+
+    if(pass === "Baby"){
+        showPage(3);
+    } else {
+        msg.innerText = "Wrong baby 😝";
+    }
+}
+
+/* survey submit -> page 4 */
+function submitSurvey(){
+    showPage(4);
+}
+
+/* page 4 logic */
+function yesLove(){
+    showPage(5);
+}
+
+function noLove(){
+    showPage(1);
+}
+
+/* WEH page logic */
+function weYes(){
+    showPage(6);
+}
+
+function weNo(){
+    showPage(4);
+}
+
+</script>
+
+</body>
+</html>
